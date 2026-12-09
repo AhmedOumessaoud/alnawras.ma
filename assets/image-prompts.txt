@@ -1,0 +1,21 @@
+﻿Image generation: built-in ImageGen (not API/CLI).
+All outputs used locally are assets/*-hd.webp. Original partner logos retained from supplied reference.
+Shared direction: landscape, high-resolution photorealistic sports advertising; deep ocean blue, cyan, yellow, sunny Moroccan Atlantic atmosphere; no borders, collage or watermarks.
+
+hero-hd.webp: Premium widescreen jet ski campaign. Adult rider with black wetsuit and neon yellow full-face helmet, vivid blue/yellow jet ski facing left, dramatic white spray. Subject on right 60%, dark navy ocean on left for website heading. No text.
+coast-hd.webp: Wide drone photograph of Atlantic Moroccan coastline inspired by Sidi Rahal Plage. Turquoise water, long curving golden beach, white villas and greenery on right. Clear midday sunlight, no text.
+soccer-hd.webp: Two adult Moroccan beach soccer players, red versus royal blue jerseys, one football on golden sand, Atlantic behind. Bright sun, realistic anatomy, no text or logos.
+kids-hd.webp: Three Moroccan boys aged 10–12, royal blue soccer shirts and neon yellow shorts, practicing around small cones on lush pitch, green trees behind. Natural professional sports photograph, no text.
+team-hd.webp: Adult Moroccan football team in royal blue jerseys, tight pre-match huddle, arms around shoulders, seen from behind. Green pitch, white numbers 4, 6, 8. No additional text.
+training-hd.webp: Helmeted adult jet ski rider with black safety suit and neon yellow helmet, red/black jet ski carving blue Atlantic surf, sharp spray, whole vehicle visible. Bright sun, no text/logos.
+centre-hd.webp: Architectural visualization of proposed modern Moroccan nautical academy. Low two-storey building, white stucco, beige stone, navy facade, glass entry, palms. White lettering 'Centre de Formation' and 'Al Nawras', simple wave emblem. Blue sky, whole building framed.
+group-hd.webp: Ten adult Moroccan nautical athletes, navy/blue wetsuits, together on sandy Atlantic beach, full-body natural editorial team photograph. Realistic faces, no text/watermark.
+trophies-hd.webp: Three gleaming gold football trophy cups of different sizes on navy tabletop, dark blue backdrop, directional premium lighting, realistic metal. No text/logos.
+sunset-hd.webp: Moroccan Atlantic sunset on beach, golden sun reflected in wet sand, gentle waves, coastal dunes, blue/amber sky. Natural cinematic landscape, no text.
+
+These generated images illustrate the association's activities; they are not documentary photographs of its members or completed facilities.
+
+Header logo (built-in ImageGen): Create one premium white nautical association logomark on a genuinely transparent background. A graceful stylized seagull with a strong curved wing above three elegant flowing ocean wave strokes, compact square composition, bold clean white flat vector-like silhouette, inspired by Moroccan seaside sports identity. Only white ink, no gradients, no shadows, no text, no letters, no border, no colored background, generous transparent padding around the emblem. Must read clearly at 48px on deep navy blue.
+Final edit prompt: Preserve the exact bird and wave shapes. Remove ALL glow, shadows, and grey/black background. ONLY flat solid white bird and white wave strokes on genuine transparent alpha. Crisp hard edges with normal edge antialiasing only. No halo, backdrop or shading. Crop with 5 percent clear padding.
+Final deployed local asset: assets/logo-ocean-white-clean.webp.
+WhatsApp: local vector brand icon, assets/whatsapp.svg, also inlined into both contact controls for reliable inherited white colour.
