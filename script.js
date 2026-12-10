@@ -1,25 +1,143 @@
-﻿'use strict';
+'use strict';
+
+// Existing configuration is intentionally preserved. Set the official number
+// with country code and digits only before enabling WhatsApp (e.g. 212...).
+const WHATSAPP_NUMBER = '';
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-function closeMenu() { navigation.hidden = true; menuButton.setAttribute('aria-expanded', 'false'); }
-menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); navigation.hidden = !open; });
-navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
-document.addEventListener('click', event => { if (!event.target.closest('.header')) closeMenu(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+const form = document.querySelector('#whatsapp-form');
+const status = form.querySelector('.form-status');
+const lightbox = document.querySelector('#lightbox');
+
+let lastGalleryTrigger = null;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function closeMenu() {
+  navigation.hidden = true;
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+}
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  navigation.hidden = !open;
+});
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) closeMenu();
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.header')) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    const wasOpen = !navigation.hidden;
+    closeMenu();
+    if (wasOpen) menuButton.focus();
+  }
+});
 document.querySelector('#year').textContent = new Date().getFullYear();
-const dialog = document.querySelector('#lightbox');
-const dialogImage = dialog.querySelector('img');
-const dialogCopy = dialog.querySelector('.dialog-copy');
-document.querySelectorAll('.gallery-open').forEach(button => button.addEventListener('click', () => { dialogCopy.replaceChildren(); dialogImage.hidden = false; dialogImage.src = `assets/${button.dataset.image}-hd.webp`; dialogImage.alt = button.querySelector('img').alt; dialog.showModal(); }));
-const topics = {
- formation: ['Formation aux sports nautiques', 'De l’initiation au perfectionnement, découvrez une pratique encadrée en mer. Pour connaître les niveaux, les disponibilités, les conditions de participation et les tarifs, prenez contact avec l’association.', 'Bonjour, je souhaite en savoir plus sur la formation aux sports nautiques.'],
- projet: ['Notre futur centre de formation', 'Un projet dédié aux sports nautiques et à la progression des jeunes talents de la région. Le visuel présenté est une illustration du projet. Contactez l’association pour vous informer sur son avancement ou proposer une collaboration.', 'Bonjour, je souhaite en savoir plus sur le projet du centre de formation.']
-};
-document.querySelectorAll('.info-button').forEach(button => button.addEventListener('click', () => { const [title, description, message] = topics[button.dataset.topic]; dialogImage.hidden = true; dialogCopy.replaceChildren(); const heading = document.createElement('h2'); heading.textContent = title; const paragraph = document.createElement('p'); paragraph.textContent = description; const contact = document.createElement('button'); contact.className = 'button yellow'; contact.textContent = 'Contacter l’association'; contact.addEventListener('click', () => { dialog.close(); document.querySelector('[name="message"]').value = message; document.querySelector('#contact').scrollIntoView({behavior: 'smooth'}); document.querySelector('[name="name"]').focus({preventScroll:true}); }); dialogCopy.append(heading, paragraph, contact); dialog.showModal(); }));
-dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
-// Replace with the association's real WhatsApp number, including country code,
-// digits only (for example: 212 followed by the subscriber number).
-// Leave empty until configured: no visitor details will be sent to a placeholder.
-const WHATSAPP_NUMBER = '';
-document.querySelector('#whatsapp-form').addEventListener('submit', event => { event.preventDefault(); const form = event.currentTarget; if (!form.reportValidity()) return; const status = form.querySelector('.form-status'); if (!/^\d{8,15}$/.test(WHATSAPP_NUMBER)) { status.textContent = 'Le numéro WhatsApp de l’association n’est pas encore configuré. Merci de revenir prochainement.'; return; } const data = new FormData(form); const message = `Bonjour Al Nawras !\nNom : ${data.get('name').trim()}\nTéléphone : ${data.get('phone').trim()}\n\n${data.get('message').trim()}`; window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer'); status.textContent = 'Votre message est prêt dans WhatsApp. Confirmez son envoi pour nous contacter.'; });
+
+function hasWhatsAppNumber() {
+  return /^\d{8,15}$/.test(WHATSAPP_NUMBER);
+}
+function openWhatsApp(message) {
+  if (!hasWhatsAppNumber()) return false;
+  window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message),
+    '_blank', 'noopener,noreferrer');
+  return true;
+}
+function selectActivity(activity) {
+  form.elements.activity.value = activity;
+}
+function revealContact() {
+  form.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'center' });
+  form.elements.name.focus({ preventScroll: true });
+}
+document.querySelectorAll('.whatsapp-action').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const activity = link.dataset.activity;
+    selectActivity(activity);
+    const message = 'Bonjour Al Nawras !\nJe souhaite des informations sur : ' + activity + '.';
+    if (openWhatsApp(message)) {
+        } else {
+      revealContact();
+      status.textContent = 'Votre activité est sélectionnée. Le contact WhatsApp sera disponible dès que le numéro officiel sera renseigné.';
+    }
+  });
+});
+
+// Native validation handles required fields and the phone pattern;
+// trimmed checks also reject names/messages made only of spaces.
+['name', 'message'].forEach(name => {
+  const field = form.elements[name];
+  field.addEventListener('input', () => field.setCustomValidity(''));
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  ['name', 'message'].forEach(name => {
+    const field = form.elements[name];
+    const valid = name === 'name' ? field.value.trim().length >= 2 : field.value.trim().length > 0;
+    field.setCustomValidity(valid ? '' : 'Merci de compléter ce champ.');
+  });
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const message = [
+    'Bonjour Association Sportive Al Nawras !',
+    '',
+    'Nom et prénom : ' + data.get('name').trim(),
+    'Téléphone : ' + data.get('phone').trim(),
+    'Activité souhaitée : ' + data.get('activity'),
+    '',
+    'Message :',
+    data.get('message').trim()
+  ].join('\n');
+  if (!openWhatsApp(message)) {
+    status.textContent = 'Le numéro WhatsApp officiel n’est pas encore configuré. Aucun message n’a été envoyé.';
+    return;
+  }
+  status.textContent = 'Votre message est prêt dans WhatsApp. Confirmez son envoi pour contacter l’association.';
+});
+
+// No artificial video links: data-video is supported when a real client video
+// is added. Present assets contain images only.
+document.querySelectorAll('.gallery-open').forEach(button => {
+  button.addEventListener('click', () => {
+    const image = lightbox.querySelector('figure img');
+    const figure = lightbox.querySelector('figure');
+    const video = lightbox.querySelector('video');
+    const caption = button.querySelector('img').alt;
+    lastGalleryTrigger = button;
+    if (button.dataset.video) {
+      figure.hidden = true;
+      video.hidden = false;
+      video.src = button.dataset.video;
+    } else {
+      video.hidden = true;
+      figure.hidden = false;
+      image.src = button.dataset.src;
+      image.alt = caption;
+      lightbox.querySelector('figcaption').textContent = caption + ' — visuel d’illustration';
+    }
+    lightbox.showModal();
+  });
+});
+lightbox.addEventListener('close', () => {
+  const video = lightbox.querySelector('video');
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  lastGalleryTrigger?.focus({ preventScroll: true });
+});
+[lightbox].forEach(dialog => {
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+});
+

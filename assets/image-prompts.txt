@@ -19,3 +19,22 @@ Header logo (built-in ImageGen): Create one premium white nautical association l
 Final edit prompt: Preserve the exact bird and wave shapes. Remove ALL glow, shadows, and grey/black background. ONLY flat solid white bird and white wave strokes on genuine transparent alpha. Crisp hard edges with normal edge antialiasing only. No halo, backdrop or shading. Crop with 5 percent clear padding.
 Final deployed local asset: assets/logo-ocean-white-clean.webp.
 WhatsApp: local vector brand icon, assets/whatsapp.svg, also inlined into both contact controls for reliable inherited white colour.
+
+2026-12-10 redesign — generated with built-in ImageGen. Illustrations, not documentary evidence.
+adventure-hero.webp
+Premium cinematic Moroccan sports association hero background. Wide landscape 3:2 or 16:9. Left 48 percent clear dark deep navy ocean atmospheric negative space for website heading. On right a seamless photorealistic composite: blue and yellow jet ski rider in white Atlantic spray foreground lower right; orange dirt bike and helmeted adult jumping on sandy trail upper right; dark sand-coloured off-road 4x4 driving in golden dust mid-right; a smaller quad rider on sandy landscape. Smooth ocean-to-dunes transition, rich electric blue and warm gold, dramatic summer light. Whole main vehicles framed. Professional campaign photography, no text, no words, no watermarks, no UI.
+
+quad.webp
+High-end sports advertising photograph of adult Moroccan quad rider in navy black safety gear and full-face helmet riding black and orange ATV across sandy Moroccan coastal trail. Dynamic three-quarter front angle, dust plume to right, distant dunes and greenery, sunny blue sky, detailed realistic quad, subject fully framed. Wide landscape, no text, no logos, no watermark.
+
+motocross.webp
+High-end realistic action sports photograph of adult motocross rider with orange and black helmet and riding safety gear jumping orange dirt bike on coastal Moroccan sandy track. Dynamic side three-quarter composition, warm dust cloud, blue sky and distant natural terrain, entire motorbike within frame. Wide landscape, no text, no watermark.
+
+buggy.webp
+Premium photorealistic campaign photograph of black and orange two-seat side-by-side buggy with roll cage and helmeted adult occupants driving across Moroccan sandy coastal off-road trail. Low three-quarter front angle, energetic dust behind, green coastal hills under clear blue sky, whole vehicle framed. Wide landscape, no logos, no text, no watermark.
+
+4x4.webp
+Premium outdoor adventure photograph of rugged dark sand-coloured four-door off-road 4x4 with recognizable seven-slot grille, driving on Moroccan coastal dirt track, golden dust, low green hills and blue sky. Three-quarter front angle, whole vehicle framed, crisp sunlight, dynamic realistic tyres, no people outside vehicle. Wide landscape, no text or watermark.
+
+horses.webp
+Beautiful realistic editorial photograph of three adult horseback riders wearing riding helmets following a sandy Moroccan coastal trail beside Atlantic ocean, calm brown horses, golden dune grasses, turquoise ocean and bright blue sky. Welcoming accessible adventure mood, natural candid photography, all horses framed. Wide landscape, no text, no logos, no watermark.
