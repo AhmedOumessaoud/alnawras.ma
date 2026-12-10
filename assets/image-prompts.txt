@@ -38,3 +38,7 @@ Premium outdoor adventure photograph of rugged dark sand-coloured four-door off-
 
 horses.webp
 Beautiful realistic editorial photograph of three adult horseback riders wearing riding helmets following a sandy Moroccan coastal trail beside Atlantic ocean, calm brown horses, golden dune grasses, turquoise ocean and bright blue sky. Welcoming accessible adventure mood, natural candid photography, all horses framed. Wide landscape, no text, no logos, no watermark.
+
+Header jet-ski adaptation — built-in ImageGen, 2026-12-10.
+Adapt the supplied official logo into a clean compact HEADER EMBLEM for a deep navy website. Preserve faithfully the exact jet ski rider silhouette, helmet, jet ski geometry, yellow sun and three birds of the original. Remove only the bottom text block (the website renders the association name as live HTML). Remove the white background completely: genuine transparent alpha. For legibility on navy, render the jet ski and rider primarily solid WHITE with a few restrained ocean-blue internal strokes, retain yellow sun and blue/cyan birds. Flat vector-like crisp hard edges, no glow, no shadow, no gradients, no backdrop, no watermark. Compact horizontal silhouette composition, trim empty canvas to 4 percent padding. One emblem only; no letters or text.
+Cleanup: preserve the emblem, delete diffuse glow/halos/shadows, make outside alpha fully transparent, retain crisp opaque flat colours. Final asset: assets/logo-header-adapted.webp. Official original remains in footer.

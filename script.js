@@ -101,8 +101,7 @@ form.addEventListener('submit', event => {
   status.textContent = 'Votre message est prêt dans WhatsApp. Confirmez son envoi pour contacter l’association.';
 });
 
-// No artificial video links: data-video is supported when a real client video
-// is added. Present assets contain images only.
+// Client videos load only after a deliberate click; closing stops playback.
 document.querySelectorAll('.gallery-open').forEach(button => {
   button.addEventListener('click', () => {
     const image = lightbox.querySelector('figure img');
@@ -113,15 +112,18 @@ document.querySelectorAll('.gallery-open').forEach(button => {
     if (button.dataset.video) {
       figure.hidden = true;
       video.hidden = false;
+      video.poster = button.dataset.src;
+      video.setAttribute('aria-label', caption);
       video.src = button.dataset.video;
     } else {
       video.hidden = true;
       figure.hidden = false;
       image.src = button.dataset.src;
       image.alt = caption;
-      lightbox.querySelector('figcaption').textContent = caption + ' — visuel d’illustration';
+      lightbox.querySelector('figcaption').textContent = caption + (button.dataset.authentic ? '' : ' — visuel d’illustration');
     }
     lightbox.showModal();
+    if (button.dataset.video) video.play().catch(() => { /* Native controls remain available. */ });
   });
 });
 lightbox.addEventListener('close', () => {
